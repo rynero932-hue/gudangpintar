@@ -127,6 +127,7 @@ export default function App() {
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [sortConfig, setSortConfig] = useState<{ key: keyof Item, direction: 'asc' | 'desc' } | null>({ key: 'name', direction: 'asc' });
   const [notifications, setNotifications] = useState<{ id: string; message: string; type: 'warning' | 'info' }[]>([]);
+  const [chartType, setChartType] = useState<'pie' | 'bar'>('pie');
   
   // Form State
   const [formData, setFormData] = useState({
@@ -188,9 +189,10 @@ export default function App() {
 
   const filteredItems = useMemo(() => {
     return sortedItems.filter(item => {
-      const matchesSearch = item.name.toLowerCase().includes(search.toLowerCase()) ||
-                          item.category.toLowerCase().includes(search.toLowerCase()) ||
-                          item.id.toLowerCase().includes(search.toLowerCase());
+      const q = search.toLowerCase();
+      const matchesSearch = (item.name || '').toLowerCase().includes(q) ||
+                          (item.category || '').toLowerCase().includes(q) ||
+                          (item.id || '').toLowerCase().includes(q);
       const matchesCategory = filterCategory === 'Semua' || item.category === filterCategory;
       const matchesLowStock = !showLowStockOnly || item.stock < item.threshold;
       return matchesSearch && matchesCategory && matchesLowStock;
@@ -574,6 +576,10 @@ export default function App() {
   const handleImageUpload = (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
+      if (file.size > 1024 * 1024) {
+        alert("Gagal: Ukuran gambar melebihi batas 1MB.");
+        return;
+      }
       const reader = new FileReader();
       reader.onloadend = () => {
         setFormData({ ...formData, image: reader.result as string });
@@ -586,8 +592,8 @@ export default function App() {
     const headers = ['ID', 'Nama', 'Kategori', 'Stok', 'Dipesan', 'Satuan', 'Harga', 'Ambang Batas', 'Terakhir Diperbarui'];
     const rows = items.map(item => [
       item.id,
-      item.name,
-      item.category,
+      `"${(item.name || '').replace(/"/g, '""')}"`,
+      `"${(item.category || '').replace(/"/g, '""')}"`,
       item.stock,
       item.reserved,
       item.unit,
@@ -619,7 +625,10 @@ export default function App() {
         
         // Skip header
         for (let i = 1; i < lines.length; i++) {
-          const cols = lines[i].split(",");
+          if (!lines[i].trim()) continue;
+          // Regex to safely split by comma while ignoring commas inside double quotes
+          const colsRegex = /,(?=(?:(?:[^"]*"){2})*[^"]*$)/;
+          const cols = lines[i].split(colsRegex).map(c => c.replace(/^"|"$/g, '').replace(/""/g, '"'));
           if (cols.length >= 8) {
             const existingIndex = newItems.findIndex(item => item.id === cols[0]);
             const itemData: Partial<Item> = {
@@ -790,10 +799,9 @@ export default function App() {
           </div>
 
           <nav className="space-y-2">
-            <SidebarLink icon={<LayoutDashboard className="w-5 h-5" />} label="Dashboard" active />
-            <SidebarLink icon={<Box className="w-5 h-5" />} label="Inventaris" />
-            <SidebarLink icon={<PieChart className="w-5 h-5" />} label="Laporan" />
-            <SidebarLink icon={<History className="w-5 h-5" />} label="Riwayat" />
+            <SidebarLink icon={<LayoutDashboard className="w-5 h-5" />} label="Dashboard" onClick={() => document.getElementById('dashboard')?.scrollIntoView({ behavior: 'smooth' })} />
+            <SidebarLink icon={<Box className="w-5 h-5" />} label="Inventaris" onClick={() => document.getElementById('inventaris')?.scrollIntoView({ behavior: 'smooth' })} />
+            <SidebarLink icon={<PieChart className="w-5 h-5" />} label="Laporan" onClick={() => document.getElementById('laporan')?.scrollIntoView({ behavior: 'smooth' })} />
             <SidebarLink icon={<Settings className="w-5 h-5" />} label="Pengaturan" onClick={() => setIsCategoryModalOpen(true)} />
           </nav>
         </div>
@@ -881,7 +889,7 @@ export default function App() {
 
         <main className="flex-1 p-6 lg:p-10 max-w-7xl mx-auto w-full">
           {/* Welcome Section */}
-          <div className="mb-10">
+          <div id="dashboard" className="mb-10 scroll-mt-24">
             <h2 className="text-3xl font-black text-gray-900 tracking-tight">Halo, {user.username}! 👋</h2>
             <p className="text-gray-500 mt-1 font-medium">Berikut adalah ringkasan stok gudang Anda hari ini.</p>
           </div>
@@ -920,7 +928,7 @@ export default function App() {
           </div>
 
           {/* Advanced Analytics Grid */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-10">
+          <div id="laporan" className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-10 scroll-mt-24">
             {/* Turnover Rate */}
             <div className="bg-white p-8 rounded-[40px] shadow-sm border border-gray-100">
               <div className="flex items-center gap-3 mb-6">
@@ -1018,46 +1026,64 @@ export default function App() {
                   <h3 className="font-black text-gray-900 text-lg">Visualisasi Stok</h3>
                 </div>
                 <div className="flex bg-gray-50 p-1 rounded-xl">
-                  <button className="px-4 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-widest bg-white shadow-sm text-blue-600">Pie</button>
-                  <button className="px-4 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-widest text-gray-400 hover:text-gray-600">Bar</button>
+                  <button onClick={() => setChartType('pie')} className={`px-4 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all ${chartType === 'pie' ? 'bg-white shadow-sm text-blue-600' : 'text-gray-400 hover:text-gray-600'}`}>Pie</button>
+                  <button onClick={() => setChartType('bar')} className={`px-4 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-widest transition-all ${chartType === 'bar' ? 'bg-white shadow-sm text-blue-600' : 'text-gray-400 hover:text-gray-600'}`}>Bar</button>
                 </div>
               </div>
               
               <div className="flex-1 min-h-[300px] w-full">
                 <ResponsiveContainer width="100%" height="100%">
-                  <RePieChart>
-                    <Pie
-                      data={stats.categoryValues}
-                      cx="50%"
-                      cy="50%"
-                      innerRadius={80}
-                      outerRadius={120}
-                      paddingAngle={5}
-                      dataKey="value"
-                      nameKey="category"
-                      stroke="none"
-                    >
-                      {stats.categoryValues.map((entry, index) => (
-                        <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
-                      ))}
-                    </Pie>
-                    <ReTooltip 
-                      contentStyle={{ 
-                        borderRadius: '24px', 
-                        border: 'none', 
-                        boxShadow: '0 20px 50px rgba(0,0,0,0.1)', 
-                        padding: '20px',
-                        fontWeight: 'bold'
-                      }}
-                      formatter={(value: number) => formatCurrency(value)}
-                    />
-                    <Legend 
-                      verticalAlign="bottom" 
-                      height={36} 
-                      iconType="circle"
-                      wrapperStyle={{ paddingTop: '20px', fontSize: '12px', fontWeight: 'bold' }}
-                    />
-                  </RePieChart>
+                  {chartType === 'pie' ? (
+                    <RePieChart>
+                      <Pie
+                        data={stats.categoryValues}
+                        cx="50%"
+                        cy="50%"
+                        innerRadius={80}
+                        outerRadius={120}
+                        paddingAngle={5}
+                        dataKey="value"
+                        nameKey="category"
+                        stroke="none"
+                      >
+                        {stats.categoryValues.map((entry, index) => (
+                          <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                        ))}
+                      </Pie>
+                      <ReTooltip 
+                        contentStyle={{ 
+                          borderRadius: '24px', 
+                          border: 'none', 
+                          boxShadow: '0 20px 50px rgba(0,0,0,0.1)', 
+                          padding: '20px',
+                          fontWeight: 'bold'
+                        }}
+                        formatter={(value: number) => formatCurrency(value)}
+                      />
+                      <Legend 
+                        verticalAlign="bottom" 
+                        height={36} 
+                        iconType="circle"
+                        wrapperStyle={{ paddingTop: '20px', fontSize: '12px', fontWeight: 'bold' }}
+                      />
+                    </RePieChart>
+                  ) : (
+                    <ReBarChart data={stats.categoryValues} margin={{ top: 10, right: 10, left: 20, bottom: 0 }}>
+                      <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
+                      <XAxis dataKey="category" axisLine={false} tickLine={false} tick={{ fontSize: 10, fill: '#94a3b8', fontWeight: 700 }} />
+                      <YAxis tickFormatter={(val) => `Rp${(val / 1000).toLocaleString()}k`} axisLine={false} tickLine={false} tick={{ fontSize: 10, fill: '#94a3b8', fontWeight: 700 }} />
+                      <ReTooltip 
+                        cursor={{ fill: '#f8fafc' }}
+                        contentStyle={{ borderRadius: '24px', border: 'none', boxShadow: '0 20px 50px rgba(0,0,0,0.1)', padding: '20px', fontWeight: 'bold' }}
+                        formatter={(value: number) => formatCurrency(value)}
+                      />
+                      <Bar dataKey="value" fill="#2563eb" radius={[8, 8, 0, 0]}>
+                        {stats.categoryValues.map((entry, index) => (
+                          <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                        ))}
+                      </Bar>
+                    </ReBarChart>
+                  )}
                 </ResponsiveContainer>
               </div>
             </div>
@@ -1100,7 +1126,7 @@ export default function App() {
           </div>
 
           {/* Inventory Section */}
-          <div className="bg-white rounded-[40px] border border-gray-100 shadow-sm overflow-hidden">
+          <div id="inventaris" className="bg-white rounded-[40px] border border-gray-100 shadow-sm overflow-hidden scroll-mt-24">
             <div className="p-8 border-b border-gray-50 flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div className="flex items-center gap-3">
                 <div className="bg-emerald-50 p-2.5 rounded-2xl">
@@ -1110,6 +1136,21 @@ export default function App() {
               </div>
 
               <div className="flex flex-wrap items-center gap-3">
+                <AnimatePresence>
+                  {selectedIds.size > 0 && (
+                    <motion.button
+                      initial={{ opacity: 0, scale: 0.8 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0.8 }}
+                      onClick={handleBulkDelete}
+                      className="flex items-center gap-2 px-5 py-2 rounded-2xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition-all shadow-lg shadow-red-200 active:scale-95"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                      <span>Hapus Terpilih ({selectedIds.size})</span>
+                    </motion.button>
+                  )}
+                </AnimatePresence>
+                
                 <div className="flex items-center gap-2 bg-gray-50 px-4 py-2 rounded-2xl border border-gray-100">
                   <Filter className="w-3.5 h-3.5 text-gray-400" />
                   <select 

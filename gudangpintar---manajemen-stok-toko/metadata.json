@@ -1,0 +1,5 @@
+{
+  "name": "GudangPintar - Manajemen Stok Toko",
+  "description": "Aplikasi manajemen inventaris gudang untuk melacak stok barang, harga, dan nilai total aset secara real-time.",
+  "requestFramePermissions": []
+}

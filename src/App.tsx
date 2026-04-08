@@ -79,7 +79,7 @@ interface User {
   role: 'admin' | 'staff';
 }
 
-const INITIAL_CATEGORIES = ['Sembako', 'Kebersihan', 'Minuman', 'Makanan', 'Umum'];
+const INITIAL_CATEGORIES = ['Katun', 'Satin', 'Tafeta', 'Plastik', 'Umum'];
 
 const INITIAL_DATA: Item[] = [];
 

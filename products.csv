@@ -1,0 +1,41 @@
+ID,Nama,Kategori,Stok,Unit,Harga Beli,Harga Jual,SKU,Supplier,Min Stok
+1,Beras Premium 5kg,Sembako,50,pcs,65000,75000,SEM-BER-001,PT Pangan Jaya,10
+2,Beras Medium 5kg,Sembako,45,pcs,55000,62000,SEM-BER-002,PT Pangan Jaya,10
+3,Minyak Goreng 2L,Sembako,30,botol,28000,32000,SEM-MYK-001,CV Berkah,15
+4,Minyak Goreng 1L,Sembako,60,botol,15000,18000,SEM-MYK-002,CV Berkah,20
+5,Gula Pasir 1kg,Sembako,40,kg,13000,15000,SEM-GUL-001,PT Pangan Jaya,20
+6,Gula Merah 500g,Sembako,25,pack,8000,10000,SEM-GUL-002,CV Manis,15
+7,Tepung Terigu 1kg,Sembako,35,kg,10000,12000,SEM-TEP-001,PT Bogasari,15
+8,Tepung Beras 500g,Sembako,20,pack,7000,9000,SEM-TEP-002,PT Bogasari,10
+9,Kecap Manis 600ml,Bumbu,50,botol,12000,15000,BUM-KEC-001,PT ABC,20
+10,Kecap Asin 600ml,Bumbu,40,botol,11000,14000,BUM-KEC-002,PT ABC,15
+11,Saus Sambal 340ml,Bumbu,55,botol,8000,11000,BUM-SAU-001,PT ABC,25
+12,Saus Tomat 340ml,Bumbu,45,botol,8000,11000,BUM-SAU-002,PT ABC,20
+13,Teh Botol,Minuman,100,botol,5000,6000,MIN-TEH-001,PT Sosro,30
+14,Teh Kotak,Minuman,80,kotak,4000,5000,MIN-TEH-002,PT Ultrajaya,25
+15,Susu Kotak 1L,Minuman,25,kotak,18000,22000,MIN-SUS-001,PT Frisian,15
+16,Susu UHT 200ml,Minuman,100,kotak,3000,4000,MIN-SUS-002,PT Indomilk,40
+17,Air Mineral 600ml,Minuman,150,botol,2000,3000,MIN-AIR-001,PT Aqua,50
+18,Air Mineral 1500ml,Minuman,80,botol,4000,5500,MIN-AIR-002,PT Aqua,30
+19,Kopi Sachet,Minuman,200,sachet,1000,1500,MIN-KOP-001,PT Kapal Api,60
+20,Kopi Instant 200g,Minuman,30,jar,25000,30000,MIN-KOP-002,PT Nescafe,10
+21,Mie Instan Goreng,Makanan Instant,150,pcs,2500,3000,MAK-MIE-001,PT Indofood,50
+22,Mie Instan Kuah,Makanan Instant,120,pcs,2500,3000,MAK-MIE-002,PT Indofood,40
+23,Mie Instan Cup,Makanan Instant,80,cup,4000,5000,MAK-MIE-003,PT Indofood,30
+24,Biskuit Marie,Snack,60,pack,8000,10000,SNA-BIS-001,PT Khong Guan,20
+25,Biskuit Cream,Snack,50,pack,10000,13000,SNA-BIS-002,PT Khong Guan,15
+26,Wafer Coklat,Snack,70,pack,5000,7000,SNA-WAF-001,PT Tango,25
+27,Keripik Kentang,Snack,90,pack,8000,10000,SNA-KER-001,PT Chitato,30
+28,Permen Karet,Snack,120,pack,2000,3000,SNA-PER-001,PT Perfetti,40
+29,Coklat Batang,Snack,45,pcs,12000,15000,SNA-COK-001,PT Cadbury,15
+30,Sabun Mandi Batang,Kebersihan,40,pcs,3000,4500,KEB-SAB-001,PT Unilever,15
+31,Sabun Cuci Piring,Kebersihan,35,botol,8000,11000,KEB-SAB-002,PT Unilever,12
+32,Sabun Cuci Baju 1kg,Kebersihan,50,pack,15000,18000,KEB-SAB-003,PT Wings,20
+33,Pasta Gigi,Kebersihan,60,tube,8000,11000,KEB-PAS-001,PT Pepsodent,20
+34,Shampo Sachet,Kebersihan,200,sachet,1000,1500,KEB-SHA-001,PT Unilever,60
+35,Shampo Botol 200ml,Kebersihan,30,botol,15000,19000,KEB-SHA-002,PT Unilever,10
+36,Sikat Gigi,Kebersihan,50,pcs,5000,7000,KEB-SIK-001,PT Pepsodent,15
+37,Tisu Makan,Kebersihan,80,pack,3000,4500,KEB-TIS-001,PT Paseo,25
+38,Tisu Toilet,Kebersihan,60,roll,8000,11000,KEB-TIS-002,PT Paseo,20
+39,Pembalut,Kebersihan,70,pack,12000,15000,KEB-PEM-001,PT Softex,25
+40,Deterjen 1kg,Kebersihan,45,pack,18000,22000,KEB-DET-001,PT Attack,15

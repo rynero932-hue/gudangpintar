@@ -1,0 +1,80 @@
+╔════════════════════════════════════════════════════════════════╗
+║                    GUDANGPINTAR v2.0                           ║
+║           Sistem Manajemen Stok Toko - UMKM Solution          ║
+╚════════════════════════════════════════════════════════════════╝
+
+📦 CARA INSTALASI & MENJALANKAN
+
+1. PERSYARATAN SISTEM
+   ✓ Node.js versi 18 atau lebih tinggi
+   ✓ npm atau yarn package manager
+   ✓ Browser modern (Chrome, Firefox, Safari, Edge)
+
+2. INSTALASI
+   
+   Buka terminal/command prompt, lalu jalankan:
+   
+   $ npm install
+   
+   Tunggu hingga semua dependencies terinstall.
+
+3. MENJALANKAN APLIKASI (Development)
+   
+   $ npm run dev
+   
+   Aplikasi akan berjalan di: http://localhost:3000
+   Buka browser dan akses URL tersebut.
+
+4. BUILD UNTUK PRODUCTION
+   
+   $ npm run build
+   
+   File production akan tersimpan di folder: dist/
+
+5. PREVIEW BUILD
+   
+   $ npm run preview
+   
+   Test production build sebelum deploy.
+
+═══════════════════════════════════════════════════════════════
+
+🚀 DEPLOYMENT
+
+• Vercel: Langsung deploy dari GitHub (recommended)
+• Netlify: Drag & drop folder dist/
+• Docker: docker-compose up -d
+• cPanel: Upload isi folder dist/ ke public_html/
+
+Lihat docs/DEPLOYMENT.md untuk panduan lengkap!
+
+═══════════════════════════════════════════════════════════════
+
+📚 DOKUMENTASI
+
+• QUICKSTART.md - Mulai dalam 5 menit
+• docs/FAQ.md - Pertanyaan umum
+• docs/DEPLOYMENT.md - Panduan deploy
+• docs/INDEX.md - Index dokumentasi lengkap
+
+═══════════════════════════════════════════════════════════════
+
+💡 TIPS AWAL
+
+1. Backup data secara rutin (tombol "Backup" di header)
+2. Atur threshold stok minimum di Settings
+3. Gunakan auto-generate SKU untuk kode produk
+4. Explore fitur Analytics untuk business insights
+
+═══════════════════════════════════════════════════════════════
+
+🆘 BUTUH BANTUAN?
+
+Email: support@gudangpintar.com
+GitHub: github.com/username/gudangpintar/issues
+WhatsApp: 0812-xxxx-xxxx
+
+═══════════════════════════════════════════════════════════════
+
+Selamat menggunakan GudangPintar! 🎉
+Kelola Stok, Tingkatkan Profit!
